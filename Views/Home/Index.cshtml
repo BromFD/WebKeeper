@@ -1,8 +1,63 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Архив";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="intake">
+    <h1>Какую страницу сохранить?</h1>
+    <form asp-controller="Home" asp-action="Create" method="post" class="intake-form" data-busy-form>
+        <label class="sr" for="url">Адрес страницы</label>
+        <input id="url" name="url" type="url" required inputmode="url" autocomplete="off"
+               placeholder="https://example.com/page" />
+        <button type="submit" class="btn btn-primary" data-busy="Сохраняем…">Сохранить страницу</button>
+    </form>
+    <p class="hint">Страница сохраняется целиком: HTML, стили, скрипты и картинки.</p>
+</section>
+
+@if (Model.Domains.Count == 0)
+{
+    <section class="empty">
+        <h2>Архив пуст</h2>
+        <p>Вставьте адрес в поле выше. Первый снимок появится здесь, как только сохранится.</p>
+    </section>
+}
+else
+{
+    <p class="summary">
+        В архиве <strong>@Model.Domains.Count @Format.Plural(Model.Domains.Count, "сайт", "сайта", "сайтов")</strong>
+        и <strong>@Model.SnapshotCount @Format.Plural(Model.SnapshotCount, "снимок", "снимка", "снимков")</strong>.
+        На диске они занимают <strong>@Format.Bytes(Model.StoredBytes)</strong> вместо @Format.Bytes(Model.OriginalBytes).
+    </p>
+
+    <section aria-labelledby="sites-title">
+        <div class="list-head">
+            <h2 id="sites-title">Сайты в архиве</h2>
+            <input id="filter" type="search" placeholder="Найти сайт" aria-label="Найти сайт" autocomplete="off" />
+        </div>
+
+        <div class="cols" aria-hidden="true">
+            <span>Сайт</span><span>История снимков</span><span class="num">Снимков</span><span class="num">На диске</span><span class="when">Последний</span>
+        </div>
+
+        <ul class="list">
+            @foreach (var d in Model.Domains)
+            {
+                <li class="row" data-name="@d.Name.ToLowerInvariant()">
+                    <a class="row-link" asp-controller="Domains" asp-action="Details" asp-route-id="@d.Name">
+                        <span class="domain">@d.Name</span>
+                        <span class="strip" role="img" aria-label="@d.SnapshotCount @Format.Plural(d.SnapshotCount, "снимок", "снимка", "снимков")">
+                            @foreach (var h in d.Ticks)
+                            {
+                                <i style="--h:@h"></i>
+                            }
+                        </span>
+                        <span class="num">@d.SnapshotCount</span>
+                        <span class="num">@Format.Bytes(d.StoredBytes)<small class="sub">вместо @Format.Bytes(d.OriginalBytes)</small></span>
+                        <span class="when">@Format.Date(d.LastSnapshotAt)</span>
+                    </a>
+                </li>
+            }
+        </ul>
+        <p id="no-match" class="empty-inline" hidden>Ничего не найдено. Проверьте написание адреса.</p>
+    </section>
+}

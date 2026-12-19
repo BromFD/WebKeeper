@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using WebKeeper.Models;
 
@@ -6,19 +5,28 @@ namespace WebKeeper.Controllers;
 
 public class HomeController : Controller
 {
+    // GET /  -> Views/Home/Index.cshtml
     public IActionResult Index()
     {
-        return View();
+        // TODO: заменить на реальные данные из БД
+        var vm = new DashboardViewModel { Domains = FakeData.Domains() };
+        return View(vm);
     }
 
-    public IActionResult Privacy()
+    // POST /Home/Create  <- форма «Сохранить страницу»
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult Create(string url)
     {
-        return View();
-    }
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
+            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+        {
+            TempData["Error"] = "Это не похоже на адрес страницы. Начните с http:// или https://.";
+            return RedirectToAction(nameof(Index));
+        }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        // TODO: здесь вызвать ваш ParserManager (лучше в фоне, а не ждать ответа)
+        TempData["Ok"] = $"Страница {uri.Host} поставлена в очередь на сохранение.";
+        return RedirectToAction(nameof(Index)); // после POST всегда редирект, а не View()
     }
 }
+

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebKeeper")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f7da6e0dcd3dfd1ce5f38c9a52af636ccd5cd38")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebKeeper")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebKeeper")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

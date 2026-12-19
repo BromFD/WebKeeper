@@ -1,0 +1,54 @@
+@model DomainDetailsViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a class="crumb" asp-controller="Home" asp-action="Index">Все сайты</a>
+
+<div class="head">
+    <h1>@Model.Name</h1>
+    <form asp-controller="Home" asp-action="Create" method="post" data-busy-form>
+        <input type="hidden" name="url" value="@Model.MainUrl" />
+        <button type="submit" class="btn btn-primary" data-busy="Сохраняем…">Сохранить снова</button>
+    </form>
+</div>
+
+@if (Model.Snapshots.Count == 0)
+{
+    <section class="empty">
+        <h2>Снимков пока нет</h2>
+        <p>Нажмите «Сохранить снова», чтобы сделать первый.</p>
+    </section>
+}
+else
+{
+    <ol class="timeline">
+        @foreach (var s in Model.Snapshots)
+        {
+            <li class="snap" data-status="@s.Status">
+                <div class="snap-head">
+                    <time class="snap-time" datetime="@s.CreatedAt.ToString("s")">@Format.Date(s.CreatedAt)</time>
+                    <span class="pill">@s.StatusLabel</span>
+                </div>
+
+                @if (s.Status == "failed")
+                {
+                    <p class="snap-meta">Снимок не сохранился. Проверьте журнал парсера и запустите сохранение снова.</p>
+                }
+                else if (s.Status == "running")
+                {
+                    <p class="snap-meta">Страницы ещё скачиваются. Цифры появятся, когда снимок будет готов.</p>
+                }
+                else
+                {
+                    <p class="snap-meta">
+                        @s.EntryCount @Format.Plural(s.EntryCount, "запись", "записи", "записей"),
+                        из них @s.UniqueBodies @Format.Plural(s.UniqueBodies, "уникальный файл", "уникальных файла", "уникальных файлов").
+                    </p>
+                    <span class="ratio" role="img" aria-label="Хранится @s.StoredPercent% от исходного размера"><i style="width:@s.StoredPercent%"></i></span>
+                    <p class="snap-meta">На диске @Format.Bytes(s.StoredBytes) из @Format.Bytes(s.OriginalBytes) исходных.</p>
+                }
+            </li>
+        }
+    </ol>
+}

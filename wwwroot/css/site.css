@@ -1,31 +1,45 @@
-html {
-  font-size: 14px;
+:root {
+  --paper: #EDF0F3; --surface: #FAFBFC; --ink: #16202E; --muted: #5A6676; --rule: #CCD4DD;
+  --accent: #2646E0; --on-accent: #FFFFFF;
+  --ok: #1C7550; --warn: #96600A; --fail: #B03A2E;
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
 }
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0F1620; --surface: #161F2B; --ink: #E6EBF1; --muted: #94A0B0; --rule: #2A3646;
+    --accent: #8197FF; --on-accent: #0F1620;
+    --ok: #5FCB9B; --warn: #E0B055; --fail: #F08A7E;
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
+/* Шапка */
+.bar { border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; height: 3.5rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+.brand svg { width: 20px; height: 20px; color: var(--accent); }
+.foot { padding-top: 3rem; padding-bottom: 3rem; color: var(--muted); font-size: .875rem; }
 
-body {
-  margin-bottom: 60px;
-}
+/* Сообщения */
+.notice { margin-top: 1.25rem; padding: .75rem 1rem; background: var(--surface); border-left: 3px solid var(--muted); }
+.notice-ok { border-left-color: var(--ok); }
+.notice-error { border-left-color: var(--fail); }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
+/* Кнопки */
+.btn { display: inline-block; padding: .7rem 1.1rem; border: 1px solid var(--rule); border-radius: .375rem;
+  background: var(--surface); color: var(--ink); font: 600 .9375rem var(--sans); text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:hover { filter: brightness(.94); }
+.btn[disabled] { opacity: .65; cursor: progress; }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
-}
+/* Ввод адреса — главный элемент страницы */
+.intake { padding: 4rem 0 2rem; }
+.intake h1 { margin: 0 0 1.5rem; max-width: 16ch; }

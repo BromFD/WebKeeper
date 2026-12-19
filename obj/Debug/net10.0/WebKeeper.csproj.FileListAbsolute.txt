@@ -21,9 +21,7 @@
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/scopedcss/bundle/WebKeeper.styles.css
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/scopedcss/projectbundle/WebKeeper.bundle.scp.css
-/home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/3lkcyipytf-{0}-b9sayid5wm-b9sayid5wm.gz
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/9ivlz4uibd-{0}-61n19gt1b8-61n19gt1b8.gz
-/home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/2mrzeze1sf-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/he2nujq78q-{0}-bqjiyaj88i-bqjiyaj88i.gz
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/hsxw1t6gax-{0}-c2jlpeoesf-c2jlpeoesf.gz
 /home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/1hxlaqy6zg-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -123,3 +121,6 @@
 /home/dev/SharpProjects/WebKeeper/bin/Debug/net10.0/runtimes/win-arm64/native/Magick.Native-Q8-arm64.dll
 /home/dev/SharpProjects/WebKeeper/bin/Debug/net10.0/runtimes/win-x64/native/Magick.Native-Q8-x64.dll
 /home/dev/SharpProjects/WebKeeper/bin/Debug/net10.0/runtimes/win-x86/native/Magick.Native-Q8-x86.dll
+/home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/WebKeeper.sourcelink.json
+/home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/3lkcyipytf-{0}-zucgbd7yvq-zucgbd7yvq.gz
+/home/dev/SharpProjects/WebKeeper/obj/Debug/net10.0/compressed/2mrzeze1sf-{0}-unxysjokn8-unxysjokn8.gz
