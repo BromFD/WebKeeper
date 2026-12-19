@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "nxRlTowqalg=",
+  "success": true,
+  "projectFilePath": "/home/dev/SharpProjects/WebKeeper/WebKeeper.csproj",
+  "expectedPackageFiles": [
+    "/home/dev/.nuget/packages/magick.net-q8-anycpu/15.1.2/magick.net-q8-anycpu.15.1.2.nupkg.sha512",
+    "/home/dev/.nuget/packages/magick.net.core/15.1.2/magick.net.core.15.1.2.nupkg.sha512",
+    "/home/dev/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/11.0.0/microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "/home/dev/.nuget/packages/microsoft.extensions.logging.abstractions/11.0.0/microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "/home/dev/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
+    "/home/dev/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0/system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
